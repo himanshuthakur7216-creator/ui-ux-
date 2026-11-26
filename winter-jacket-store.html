@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WinterWear — Jacket Store</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:#f3f6fb;color:#17213b}
+:root{--navy:#092e70;--blue:#1454b8;--muted:#64748b}
+header{background:linear-gradient(120deg,#092e70,#1454b8);color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:1.45rem;font-weight:800;letter-spacing:.5px}.brand span{color:#b9dcff}
+.actions{display:flex;align-items:center;gap:10px}.actions button{border:1px solid #ffffff66;background:#ffffff14;color:white;padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:600}.profile{display:flex;align-items:center;gap:9px;background:#ffffff15;padding:8px 12px;border-radius:12px}
+main{max-width:1180px;margin:auto;padding:24px 18px}.search{display:flex;background:white;border:1px solid #dce5f2;border-radius:14px;overflow:hidden;box-shadow:0 5px 20px #183c7110}.search input{flex:1;border:0;padding:15px;font-size:1rem;outline:none}.search button{border:0;background:var(--blue);color:white;padding:0 20px;cursor:pointer}
+.hero{margin-top:20px;min-height:270px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,#0b2f69e8,#0b2f6930),url('https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1400&q=85') center/cover;display:flex;align-items:center;color:white;padding:35px}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);margin:0 0 12px;max-width:560px}.hero p{font-size:1.05rem;margin:0 0 22px}.hero button{border:0;background:white;color:var(--navy);padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 15px}.section-title h2{margin:0;font-size:1.45rem}.section-title a{color:var(--blue);font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.product{background:white;border:1px solid #e4eaf3;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #193b6b0a}.product .photo{height:240px;background:#e8edf6;position:relative}.photo img{width:100%;height:100%;object-fit:cover}.heart{position:absolute;top:12px;right:12px;border:0;background:white;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;color:#1a2944}.product-info{padding:14px}.product-info h3{font-size:1rem;margin:0 0 7px}.rating{font-size:.85rem;color:#e2a300;margin-bottom:10px}.price{font-weight:800;color:var(--navy);font-size:1.1rem}.price del{font-weight:400;color:#8995a8;font-size:.88rem;margin-left:6px}.product-info button{margin-top:12px;width:100%;background:var(--navy);color:white;border:0;border-radius:10px;padding:11px;cursor:pointer;font-weight:700}
+footer{margin-top:30px;padding:18px;text-align:center;color:#697b95}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:550px){header{padding:15px}.brand{font-size:1.2rem}.actions button{padding:8px 10px;font-size:.85rem}.hero{padding:25px;min-height:240px}.grid{gap:10px}.product .photo{height:190px}.product-info{padding:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Winter<span>Wear</span> ❄</div>
+  <div class="actions"><button onclick="alert('Login form coming soon!')">Login</button><button onclick="alert('You are logged out (demo).')">Logout</button><div class="profile">👤 <span>Profile</span></div></div>
+</header>
+<main>
+  <div class="search"><input id="searchInput" placeholder="Search winter jackets..."><button onclick="searchProducts()">🔍 Search</button></div>
+  <section class="hero"><div><h1>Stay Warm.<br>Look Sharp.</h1><p>Winter essentials for every adventure.</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop Jackets</button></div></section>
+  <div class="section-title" id="products"><h2>Our Products</h2><a onclick="document.getElementById('searchInput').value='';searchProducts()">View All →</a></div>
+  <div class="grid" id="productGrid">
+    <article class="product" data-name="black puffer jacket"><div class="photo"><img src="https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=700&q=80" alt="Black winter puffer jacket"><button class="heart" onclick="toggleHeart(this)">♡</button></div><div class="product-info"><h3>Black Puffer Jacket</h3><div class="rating">★★★★★ <span style="color:#718096">(4.8)</span></div><div class="price">₹2,499 <del>₹3,499</del></div><button onclick="addCart('Black Puffer Jacket')">Add to Cart</button></div></article>
+    <article class="product" data-name="cream winter jacket"><div class="photo"><img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=700&q=80" alt="Cream winter jacket"><button class="heart" onclick="toggleHeart(this)">♡</button></div><div class="product-info"><h3>Cream Winter Jacket</h3><div class="rating">★★★★★ <span style="color:#718096">(4.6)</span></div><div class="price">₹2,799 <del>₹3,899</del></div><button onclick="addCart('Cream Winter Jacket')">Add to Cart</button></div></article>
+    <article class="product" data-name="navy blue hooded jacket"><div class="photo"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="Navy blue hooded jacket"><button class="heart" onclick="toggleHeart(this)">♡</button></div><div class="product-info"><h3>Navy Hooded Jacket</h3><div class="rating">★★★★★ <span style="color:#718096">(4.7)</span></div><div class="price">₹2,999 <del>₹4,199</del></div><button onclick="addCart('Navy Hooded Jacket')">Add to Cart</button></div></article>
+    <article class="product" data-name="olive green winter jacket"><div class="photo"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80" alt="Olive green winter jacket"><button class="heart" onclick="toggleHeart(this)">♡</button></div><div class="product-info"><h3>Olive Winter Jacket</h3><div class="rating">★★★★★ <span style="color:#718096">(4.5)</span></div><div class="price">₹2,599 <del>₹3,599</del></div><button onclick="addCart('Olive Winter Jacket')">Add to Cart</button></div></article>
+  </div>
+  <footer>WinterWear • Demo shopping interface</footer>
+</main>
+<script>
+function toggleHeart(btn){btn.textContent=btn.textContent==='♡'?'♥':'♡';btn.style.color=btn.textContent==='♥'?'#e04466':'#1a2944'}
+function addCart(name){alert(name+' added to your cart! (demo)')}
+function searchProducts(){const q=document.getElementById('searchInput').value.toLowerCase().trim();document.querySelectorAll('.product').forEach(card=>card.style.display=card.dataset.name.includes(q)?'':'none')}
+document.getElementById('searchInput').addEventListener('input',searchProducts)
+</script>
+</body>
+</html>
